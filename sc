@@ -2,6 +2,7 @@ local followthemodel = true
 local model = Instance.new("Model", workspace)
 local m = game.Players.LocalPlayer:GetMouse()
 local togglerot = false
+local lib = loadstring(game:HttpGet("https://raw.githubusercontent.com/danyad22/jndfsnas/refs/heads/main/sup", true))();
 local down = false
 local up = false
 local r15 = false
