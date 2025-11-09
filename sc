@@ -1,3 +1,4 @@
+local UserInputService = game:GetService("UserInputService")
 local followthemodel = true
 local model = Instance.new("Model", workspace)
 local m = game.Players.LocalPlayer:GetMouse()
@@ -7,6 +8,17 @@ local down = false
 local up = false
 local r15 = false
 local sprint = false
+
+xpcall(function()
+	IsOnMobile = table.find({Enum.Platform.Android, Enum.Platform.IOS}, UserInputService:GetPlatform())
+end, function()
+	IsOnMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+end)
+
+if IsOnMobile then
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/Xxtan31/Ata/main/deltakeyboardcrack.txt", true))()
+end
+
 if game.Players.LocalPlayer.Character.Humanoid.RigType == Enum.HumanoidRigType.R15 then
 	r15 = true
 end
@@ -186,16 +198,16 @@ for i,v in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
 				end
 			end)
 
-		--elseif v.Name == "LeftHand" and v:IsA("BasePart") then
-		--	spawn(function()
-		--		while true do
-		--			task.wait()
-		--			v.CFrame = a2.CFrame + a2.CFrame.UpVector * -0.7
-		--			v.Velocity = Vector3.new(0,0,0)
-		--			v.AssemblyLinearVelocity = Vector3.new(0,0,0)
-		--			v.AssemblyAngularVelocity = Vector3.new(0,0,0)
-		--		end
-		--	end)
+			--elseif v.Name == "LeftHand" and v:IsA("BasePart") then
+			--	spawn(function()
+			--		while true do
+			--			task.wait()
+			--			v.CFrame = a2.CFrame + a2.CFrame.UpVector * -0.7
+			--			v.Velocity = Vector3.new(0,0,0)
+			--			v.AssemblyLinearVelocity = Vector3.new(0,0,0)
+			--			v.AssemblyAngularVelocity = Vector3.new(0,0,0)
+			--		end
+			--	end)
 
 		elseif v.Name == "LeftLowerArm" and v:IsA("BasePart") then
 			spawn(function()
@@ -219,16 +231,16 @@ for i,v in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
 				end
 			end)
 
-		--elseif v.Name == "RightHand" and v:IsA("BasePart") then
-		--	spawn(function()
-		--		while true do
-		--			task.wait()
-		--			v.CFrame = a3.CFrame + a3.CFrame.UpVector * -0.7
-		--			v.Velocity = Vector3.new(0,0,0)
-		--			v.AssemblyLinearVelocity = Vector3.new(0,0,0)
-		--			v.AssemblyAngularVelocity = Vector3.new(0,0,0)
-		--		end
-		--	end)
+			--elseif v.Name == "RightHand" and v:IsA("BasePart") then
+			--	spawn(function()
+			--		while true do
+			--			task.wait()
+			--			v.CFrame = a3.CFrame + a3.CFrame.UpVector * -0.7
+			--			v.Velocity = Vector3.new(0,0,0)
+			--			v.AssemblyLinearVelocity = Vector3.new(0,0,0)
+			--			v.AssemblyAngularVelocity = Vector3.new(0,0,0)
+			--		end
+			--	end)
 
 		elseif v.Name == "RightLowerArm" and v:IsA("BasePart") then
 			spawn(function()
